@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Боев Евгений Иванович — Портфолио Директора по продажам в E-commerce</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    body {
+      margin: 0;
+      background-color: #f8fafc;
+      background-image: radial-gradient(#cbd5e1 0.75px, transparent 0.75px);
+      background-size: 24px 24px;
+      color: #0f172a;
+      overflow: hidden;
+      /* Разрешаем выделение текста для удобного копирования цифр и контактов HR/собственниками */
+      user-select: text;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .slide {
+      display: none;
+      height: calc(100vh - 56px);
+      overflow-y: auto;
+      animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .slide::-webkit-scrollbar {
+      width: 5px;
+    }
+    .slide::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .slide::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+    .card-surface {
+      background: #ffffff;
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.03), 0 4px 12px -2px rgba(15, 23, 42, 0.02);
+    }
+    .card-interactive {
+      transition: all 0.2s ease;
+    }
+    .card-interactive:hover {
+      border-color: #1e3a8a;
+      box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.08);
+      transform: translateY(-1px);
+    }
+
+    /* Стили для корректной печати и экспорта в PDF */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 8mm;
+      }
+      body {
+        overflow: visible !important;
+        background: #ffffff !important;
+        background-image: none !important;
+        height: auto !important;
+        width: auto !important;
+      }
+      header, #progressBarContainer, #navDrawer, #drawerBackdrop, .no-print {
+        display: none !important;
+      }
+      main#slidesContainer {
+        overflow: visible !important;
+        display: block !important;
+      }
+      .slide {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        height: 190mm !important;
+        max-height: 190mm !important;
+        overflow: hidden !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        padding: 12px 16px !important;
+        border: 1px solid #e2e8f0;
+        margin-bottom: 10mm;
+      }
+      .slide:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body class="flex flex-col h-screen w-screen text-slate-900">
+
+  <!-- ВЕРХНЕЕ МЕНЮ (C-LEVEL EXECUTIVE BAR) -->
+  <header class="h-[56px] bg-slate-900 text-white px-4 md:px-6 flex items-center justify-between shrink-0 z-30 border-b border-slate-800">
+    <!-- Левая часть -->
+    <div class="flex items-center gap-3 min-w-0">
+      <button onclick="goToSlide(1)" class="flex items-center gap-2.5 text-left group cursor-pointer focus:outline-none">
+        <span class="w-7 h-7 rounded-md bg-blue-900 border border-blue-700/70 flex items-center justify-center text-xs font-extrabold tracking-tight text-white group-hover:bg-blue-800 transition">
+          БЕ
+        </span>
+        <div class="truncate">
+          <span class="text-sm font-bold text-white tracking-tight block leading-none">Боев Евгений Иванович</span>
+          <span class="text-[11px] text-slate-400 font-medium hidden sm:block mt-0.5">Executive Portfolio • E-commerce &amp; Marketplaces</span>
+        </div>
+      </button>
+    </div>
+
+    <!-- Центральная часть: Оглавление, Счетчик и Стрелки -->
+    <div class="flex items-center gap-2">
+      <button onclick="toggleDrawer()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-100 transition cursor-pointer flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h10"></path></svg>
+        <span>Содержание</span>
+      </button>
+
+      <div class="flex items-center bg-slate-800/90 border border-slate-700 rounded-lg p-0.5">
+        <button id="prevBtn" onclick="prevSlide()" class="p-1.5 rounded hover:bg-slate-700 hover:text-white text-slate-300 disabled:opacity-30 transition cursor-pointer" title="Назад (←)">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+        </button>
+        <span id="slideCounter" class="text-xs font-semibold text-slate-200 px-2.5 min-w-[76px] text-center tabular-nums">
+          01 / 11
+        </span>
+        <button id="nextBtn" onclick="nextSlide()" class="p-1.5 rounded hover:bg-slate-700 hover:text-white text-slate-300 disabled:opacity-30 transition cursor-pointer" title="Вперед (→)">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Правая часть: Печать PDF и Fullscreen -->
+    <div class="flex items-center gap-2">
+      <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition cursor-pointer flex items-center gap-1.5" title="Сохранить все слайды в PDF">
+        <svg class="w-3.5 h-3.5 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+        <span class="hidden md:inline">PDF</span>
+      </button>
+
+      <button onclick="toggleFullScreen()" id="fullscreenBtn" class="px-3 py-1.5 rounded-lg bg-blue-900 hover:bg-blue-800 border border-blue-700 text-xs font-semibold text-white transition cursor-pointer flex items-center gap-1.5" title="Полноэкранный режим">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+        <span class="hidden lg:inline" id="fullscreenText">Экран</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ПРОГРЕСС-БАР -->
+  <div id="progressBarContainer" class="w-full h-[3px] bg-slate-200 shrink-0">
+    <div id="progressBar" class="h-full bg-blue-900 transition-all duration-300" style="width: 9.09%;"></div>
+  </div>
+
+  <!-- ВЫДВИЖНАЯ ПАНЕЛЬ НАВИГАЦИИ (DRAWER) -->
+  <div id="drawerBackdrop" onclick="toggleDrawer()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] z-40 hidden transition-opacity"></div>
+  <aside id="navDrawer" class="fixed top-0 left-0 h-full w-80 max-w-[85vw] bg-white border-r border-slate-200 shadow-2xl z-50 transform -translate-x-full transition-transform duration-200 flex flex-col">
+    <div class="p-4 bg-slate-900 text-white flex items-center justify-between">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-blue-400">Навигация по кейсам</div>
+        <div class="text-sm font-bold mt-0.5">Содержание презентации</div>
+      </div>
+      <button onclick="toggleDrawer()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300 cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+    </div>
+    <div id="drawerList" class="flex-1 overflow-y-auto p-3 space-y-1 text-xs">
+      <!-- Заполняется автоматически через JS -->
+    </div>
+    <div class="p-3 border-t border-slate-200 bg-slate-50 flex justify-between items-center text-[11px] text-slate-500">
+      <span>Клавиши ← → для переключения</span>
+      <button onclick="window.print(); toggleDrawer();" class="text-blue-900 font-bold hover:underline cursor-pointer">Экспорт в PDF</button>
+    </div>
+  </aside>
+
+  <!-- КОНТЕЙНЕР СЛАЙДОВ -->
+  <main id="slidesContainer" class="flex-1 relative overflow-hidden">
+
+    <!-- ========================================== -->
+    <!-- СЛАЙД 1: ТИТУЛЬНЫЙ ЛИСТ                    -->
+    <!-- ========================================== -->
+    <section class="slide active p-5 md:p-8 justify-between max-w-7xl mx-auto w-full" data-slide="1" data-title="Титульный лист — Профиль и ключевые цифры">
+      <div class="my-auto space-y-5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-3 py-1 rounded-md bg-slate-900 text-white text-[11px] font-bold uppercase tracking-wider">
+            Executive Portfolio • E-commerce &amp; Marketplaces
+          </span>
+          <span class="px-3 py-1 rounded-md bg-white border border-slate-200 text-slate-700 text-[11px] font-semibold">
+            Опыт в ритейле и E-com: <strong class="text-slate-900">19 лет 3 мес.</strong> • Москва
+          </span>
+        </div>
+
+        <div class="space-y-2">
+          <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
+            Боев Евгений Иванович
+          </h1>
+          <p class="text-lg md:text-2xl font-bold text-blue-900">
+            Директор по продажам на маркетплейсах / Руководитель E-commerce (РОП E-com)
+          </p>
+        </div>
+
+        <!-- 3 тезиса суперсилы -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-1">
+          <div class="flex items-center gap-2.5 bg-white/90 border border-slate-200/90 rounded-lg px-3.5 py-2.5 text-xs md:text-sm font-medium text-slate-700">
+            <span class="w-1.5 h-1.5 rounded-full bg-blue-900 shrink-0"></span>
+            <span>Масштабирование с нуля и антикризис</span>
+          </div>
+          <div class="flex items-center gap-2.5 bg-white/90 border border-slate-200/90 rounded-lg px-3.5 py-2.5 text-xs md:text-sm font-medium text-slate-700">
+            <span class="w-1.5 h-1.5 rounded-full bg-blue-900 shrink-0"></span>
+            <span>Управление P&amp;L, РНП и unit-экономикой</span>
+          </div>
+          <div class="flex items-center gap-2.5 bg-white/90 border border-slate-200/90 rounded-lg px-3.5 py-2.5 text-xs md:text-sm font-medium text-slate-700">
+            <span class="w-1.5 h-1.5 rounded-full bg-blue-900 shrink-0"></span>
+            <span>AI-разработка BI/P&amp;L и команды до 9 чел.</span>
+          </div>
+        </div>
+
+        <!-- Каналы продаж -->
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <span class="text-xs font-semibold text-slate-500 mr-1">Каналы:</span>
+          <span class="px-2.5 py-1 rounded bg-slate-100 border border-slate-200 text-slate-800 text-xs font-semibold">Wildberries</span>
+          <span class="px-2.5 py-1 rounded bg-slate-100 border border-slate-200 text-slate-800 text-xs font-semibold">Ozon</span>
+          <span class="px-2.5 py-1 rounded bg-slate-100 border border-slate-200 text-slate-800 text-xs font-semibold">Яндекс Маркет</span>
+          <span class="px-2.5 py-1 rounded bg-slate-100 border border-slate-200 text-slate-800 text-xs font-semibold">Собственный ИМ / B2B-порталы</span>
+        </div>
+
+        <!-- 3 KPI карточки: Масштабирование / Перезапуск / Оптимизация -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          <!-- 1. Масштабирование -->
+          <div onclick="goToSlide(3)" class="card-surface card-interactive rounded-xl p-5 flex flex-col justify-between cursor-pointer">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded bg-slate-900 text-white text-[10px] font-bold flex items-center justify-center">МП</span>
+                <div>
+                  <span class="text-xs font-bold text-slate-800 block leading-none">«Мир посуды»</span>
+                  <span class="text-[10px] font-semibold text-blue-900 uppercase tracking-wider mt-0.5 block">Масштабирование</span>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 text-[11px] font-bold tabular-nums">×6,25 рост</span>
+            </div>
+            <div>
+              <div class="text-2xl md:text-3xl font-extrabold text-slate-900 tabular-nums">16 → 100 млн ₽<span class="text-sm font-semibold text-slate-500">/мес.</span></div>
+              <div class="text-xs text-slate-600 mt-1.5">Оборот WB + Ozon (запуск Ozon с 0 → 40 млн) при марже 20%+</div>
+            </div>
+          </div>
+
+          <!-- 2. Перезапуск -->
+          <div onclick="goToSlide(4)" class="card-surface card-interactive rounded-xl p-5 flex flex-col justify-between cursor-pointer">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded bg-blue-900 text-white text-[10px] font-bold flex items-center justify-center">ПР</span>
+                <div>
+                  <span class="text-xs font-bold text-slate-800 block leading-none">ООО «ПРАБО»</span>
+                  <span class="text-[10px] font-semibold text-blue-900 uppercase tracking-wider mt-0.5 block">Перезапуск</span>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 text-[11px] font-bold tabular-nums">Маржа 30%+</span>
+            </div>
+            <div>
+              <div class="text-2xl md:text-3xl font-extrabold text-slate-900 tabular-nums">150 тыс. → 20 млн ₽</div>
+              <div class="text-xs text-slate-600 mt-1.5">Антикризисный перезапуск за 5 мес. (рост в 133 раза)</div>
+            </div>
+          </div>
+
+          <!-- 3. Оптимизация -->
+          <div onclick="goToSlide(5)" class="card-surface card-interactive rounded-xl p-5 flex flex-col justify-between cursor-pointer">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded bg-slate-800 text-white text-[10px] font-bold flex items-center justify-center">XG</span>
+                <div>
+                  <span class="text-xs font-bold text-slate-800 block leading-none">Xiaolong Group</span>
+                  <span class="text-[10px] font-semibold text-blue-900 uppercase tracking-wider mt-0.5 block">Оптимизация</span>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 text-[11px] font-bold tabular-nums">Маржа 35–40%</span>
+            </div>
+            <div>
+              <div class="text-2xl md:text-3xl font-extrabold text-slate-900 tabular-nums">ДРР 18% → 6%</div>
+              <div class="text-xs text-slate-600 mt-1.5">Снижение доли рекламы в 3 раза, оборот 60 млн ₽/мес.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-between items-center text-xs text-slate-500 pt-3 border-t border-slate-200/80">
+        <div class="flex items-center gap-4">
+          <a href="tel:+79163907925" class="hover:text-blue-900 font-medium transition">+7 916 390-79-25</a>
+          <span>•</span>
+          <a href="mailto:boev.evg@gmail.com" class="hover:text-blue-900 font-medium transition">boev.evg@gmail.com</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="goToSlide(2)" class="text-blue-900 font-bold hover:underline cursor-pointer">Перейти к навигатору кейсов →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- СЛАЙД 2: EXECUTIVE SUMMARY И НАВИГАТОР     -->
+    <!-- ========================================== -->
+    <section class="slide p-5 md:p-8 justify-between max-w-7xl mx-auto w-full" data-slide="2" data-title="Executive Summary и навигатор по проектам">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-blue-900 mb-0.5">Executive Summary</div>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900">Реализованные проекты и управленческие компетенции</h2>
+        </div>
+        <span class="text-xs text-slate-500">Нажмите на карточку для перехода к разбору</span>
+      </div>
+
+      <!-- Сводные плашки компетенций -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 my-2">
+        <div class="rounded-xl bg-slate-900 text-white p-3.5 border border-slate-800">
+          <div class="text-xl md:text-2xl font-extrabold tabular-nums text-emerald-400">20–40%</div>
+          <div class="text-xs text-slate-300 mt-0.5">Целевая маржинальность</div>
+        </div>
+        <div class="rounded-xl bg-slate-900 text-white p-3.5 border border-slate-800">
+          <div class="text-xl md:text-2xl font-extrabold tabular-nums">4–15%</div>
+          <div class="text-xs text-slate-300 mt-0.5">Рабочий коридор ДРР</div>
+        </div>
+        <div class="rounded-xl bg-slate-900 text-white p-3.5 border border-slate-800">
+          <div class="text-xl md:text-2xl font-extrabold tabular-nums text-emerald-400">1–4 млн ₽<span class="text-xs font-normal text-slate-400">/SKU</span></div>
+          <div class="text-xs text-slate-300 mt-0.5">Вывод карточек в ТОП/мес.</div>
+        </div>
+        <div class="rounded-xl bg-slate-900 text-white p-3.5 border border-slate-800">
+          <div class="text-xl md:text-2xl font-extrabold tabular-nums">до 9 чел.</div>
+          <div class="text-xs text-slate-300 mt-0.5">Кросс-функц. команды</div>
+        </div>
+      </div>
+
+      <!-- БЛОК 1: КОМПАНИИ-КЕЙСЫ (Монограммы + Ниши + Годы) -->
+      <div class="space-y-2 my-auto">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Бизнес-кейсы по компаниям (2015–2026)</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- Слайд 3 -->
+          <div onclick="goToSlide(3)" class="card-surface card-interactive rounded-xl p-3.5 cursor-pointer flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-md bg-slate-900 text-white text-[11px] font-bold flex items-center justify-center shrink-0">МП</span>
+                <div>
+                  <div class="text-xs font-bold text-slate-900 leading-tight">«Мир посуды»</div>
+                  <div class="text-[10px] text-slate-500">2025–2026 • Товары для дома</div>
+                </div>
+              </div>
+              <span class="text-[10px] font-bold text-slate-400 tabular-nums">03</span>
+            </div>
+            <div class="text-xs font-bold text-blue-900">Масштабирование и контроль РНП</div>
+            <div class="text-[11px] text-emerald-800 font-semibold mt-1 tabular-nums">16 → 100 млн ₽/мес. • ТОП-SKU по 1–4 млн ₽</div>
+          </div>
+
+          <!-- Слайд 4 -->
+          <div onclick="goToSlide(4)" class="card-surface card-interactive rounded-xl p-3.5 cursor-pointer flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-md bg-blue-900 text-white text-[11px] font-bold flex items-center justify-center shrink-0">ПР</span>
+                <div>
+                  <div class="text-xs font-bold text-slate-900 leading-tight">ООО «ПРАБО»</div>
+                  <div class="text-[10px] text-slate-500">2023–2025 • Спецодежда и текстиль</div>
+                </div>
+              </div>
+              <span class="text-[10px] font-bold text-slate-400 tabular-nums">04</span>
+            </div>
+            <div class="text-xs font-bold text-blue-900">Антикризис и единое ценовое поле</div>
+            <div class="text-[11px] text-emerald-800 font-semibold mt-1 tabular-nums">150 тыс. → 20 млн ₽/мес. • Маржа 30%+</div>
+          </div>
+
+          <!-- Слайд 5 -->
+          <div onclick="goToSlide(5)" class="card-surface card-interactive rounded-xl p-3.5 cursor-pointer flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-md bg-slate-800 text-white text-[11px] font-bold flex items-center justify-center shrink-0">XG</span>
+                <div>
+                  <div class="text-xs font-bold text-slate-900 leading-tight">Xiaolong Group</div>
+                  <div class="text-[10px] text-slate-500">2023 • Товары массового спроса</div>
+                </div>
+              </div>
+              <span class="text-[10px] font-bold text-slate-400 tabular-nums">05</span>
+            </div>
+            <div class="text-xs font-bold text-blue-900">Оптимизация рекламы и внешний трафик</div>
+            <div class="text-[11px] text-emerald-800 font-semibold mt-1 tabular-nums">ДРР 18% → 6% • Маржа 35–40%</div>
+          </div>
+
+          <!-- Слайд 7 -->
+          <div onclick="goToSlide(7)" class="card-surface card-interactive rounded-xl p-3.5 cursor-pointer flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-md bg-slate-700 text-white text-[11px] font-bold flex items-center justify-center shrink-0">СТ</span>
+                <div>
+                  <div class="text-xs font-bold text-slate-900 leading-tight">ООО «Стандарт»</div>
+                  <div class="text-[10px] text-slate-500">2021–2023 • Автокомпоненты</div>
+                </div>
+              </div>
+              <span class="text-[10px] font-bold text-slate-400 tabular-nums">07</span>
+            </div>
+            <div class="text-xs font-bold text-blue-900">Запуск с нуля и связка 1С + CRM</div>
+            <div class="text-[11px] text-emerald-800 font-semibold mt-1 tabular-nums">0 → 20 млн ₽/мес. за 4 мес. • 350+ SKU</div>
+          </div>
+
+          <!-- Слайд 8 -->
+          <div onclick="goToSlide(8)" class="card-surface card-interactive rounded-xl p-3.5 cursor-pointer flex flex-col justify-between sm:col-span-2">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-md bg-slate-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0">АО</span>
+                <div>
+                  <div class="text-xs font-bold text-slate-900 leading-tight">Сеть «Алёнка» и ГК «Охотоморье»</div>
+                  <div class="text-[10px] text-slate-500">2015–2021 • Федеральный ритейл и FMCG</div>
+                </div>
+              </div>
+              <span class="text-[10px] font-bold text-slate-400 tabular-nums">08</span>
+            </div>
+            <div class="text-xs font-bold text-blue-900">Омниканальность: синергия розницы, ПВЗ, E-com и B2B-порталов</div>
+            <div class="text-[11px] text-emerald-800 font-semibold mt-1 tabular-nums">10 млн ₽/мес. («Алёнка») • 65% чеков по картам лояльности • 5 млн ₽/мес. (FMCG)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- БЛОК 2: СКВОЗНЫЕ КОМПЕТЕНЦИИ И СТРАТЕГИЯ (На мягкой серой подложке для разделения) -->
+      <div class="space-y-2 pt-1">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Управленческие компетенции, AI-разработка и стратегия старта</div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div onclick="goToSlide(6)" class="rounded-xl bg-slate-100/90 hover:bg-blue-50/70 border border-slate-200 hover:border-blue-800 p-3 cursor-pointer transition">
+            <div class="flex justify-between items-center text-[10px] font-bold text-blue-900 uppercase">
+              <span>AI, Python &amp; BI</span>
+              <span class="text-slate-400">06</span>
+            </div>
+            <div class="text-xs font-bold text-slate-900 mt-1">AI и кастомные BI-сервисы</div>
+            <div class="text-[11px] text-slate-600 mt-0.5">P&amp;L-модели в VS Code • -40% контент</div>
+          </div>
+
+          <div onclick="goToSlide(9)" class="rounded-xl bg-slate-100/90 hover:bg-blue-50/70 border border-slate-200 hover:border-blue-800 p-3 cursor-pointer transition">
+            <div class="flex justify-between items-center text-[10px] font-bold text-blue-900 uppercase">
+              <span>Менеджмент</span>
+              <span class="text-slate-400">09</span>
+            </div>
+            <div class="text-xs font-bold text-slate-900 mt-1">Команда и система KPI</div>
+            <div class="text-[11px] text-slate-600 mt-0.5">Отделы 5–9 чел. • Спринты</div>
+          </div>
+
+          <div onclick="goToSlide(10)" class="rounded-xl bg-slate-100/90 hover:bg-blue-50/70 border border-slate-200 hover:border-blue-800 p-3 cursor-pointer transition">
+            <div class="flex justify-between items-center text-[10px] font-bold text-blue-900 uppercase">
+              <span>Стратегия</span>
+              <span class="text-slate-400">10</span>
+            </div>
+            <div class="text-xs font-bold text-slate-900 mt-1">План первых 90 дней</div>
+            <div class="text-[11px] text-slate-600 mt-0.5">Аудит → ДРР → Масштаб</div>
+          </div>
+
+          <div onclick="goToSlide(11)" class="rounded-xl bg-slate-900 hover:bg-blue-950 text-white p-3 cursor-pointer transition">
+            <div class="flex justify-between items-center text-[10px] font-bold text-blue-400 uppercase">
+              <span>Доверие</span>
+              <span class="text-slate-400">11</span>
+            </div>
+            <div class="text-xs font-bold text-white mt-1">Рекомендации и контакты</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">5 первых лиц бизнеса</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center text-xs text-slate-500 pt-2 border-t border-slate-200/80">
+        <span>Боев Евгений Иванович • Директор по продажам в E-commerce</span>
+        <span class="tabular-nums">02 / 11</span>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- СЛАЙД 3: КЕЙС 1 — МИР ПОСУДЫ               -->
+    <!-- ========================================== -->
+    <section class="slide p-5 md:p-8 justify-between max-w-7xl mx-auto w-full" data-slide="3" data-title="Кейс 1: «Мир посуды» — Рост 16 → 100 млн ₽/мес.">
+      <div class="flex flex-wrap justify-between items-start gap-2">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-slate-900 text-white font-extrabold text-sm flex items-center justify-center shrink-0">МП</div>
+          <div>
+            <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Кейс №1 • «Мир посуды» • Товары для дома • Янв 2025 – Ноя 2026</div>
+            <h2 class="text-xl md:text-2xl font-extrabold text-slate-900">Масштабирование продаж и контроль метрик РНП</h2>
+          </div>
+        </div>
+        <span class="px-3 py-1 rounded-md bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-800">Директор по продажам в E-com • Команда 8 чел.</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto py-2">
+        <!-- Левая колонка -->
+        <div class="lg:col-span-6 space-y-3.5">
+          <div class="rounded-xl bg-slate-100/90 border border-slate-200 p-3.5">
+            <div class="text-[11px] font-bold text-slate-500 uppercase mb-1">Исходная ситуация (Боль бизнеса)</div>
+            <p class="text-xs md:text-sm text-slate-700 leading-snug">
+              Оборот ограничен 16 млн ₽/мес. (только WB), отсутствует системный канал на Ozon, не оцифрован ежедневный контроль метрик и не раскрыт потенциал карточек-локомотивов.
+            </p>
+          </div>
+
+          <div class="card-surface rounded-xl p-4 space-y-2.5">
+            <div class="text-[11px] font-bold text-blue-900 uppercase">Управленческие решения</div>
+            <ul class="text-xs md:text-sm text-slate-700 space-y-2 list-disc pl-4 leading-snug">
+              <li><strong class="text-slate-900">Вырастил карточки-локомотивы до 1–4 млн ₽/мес. на SKU:</strong> концентрация трафика, SEO и ставок на маржинальном ядре с валовой прибылью до 3 млн ₽/мес. с ТОП-позиций.</li>
+              <li><strong class="text-slate-900">Внедрил ежедневный трекинг в РНП и прайсинг:</strong> контроль заказов, конверсий, ДРР, логистики, СПП и ценовых коридоров.</li>
+              <li><strong class="text-slate-900">Запустил Ozon с нуля и конвейер новинок:</strong> ABC-анализ потребности, системный вывод 60+ SKU и до 4 новых категорий ежемесячно.</li>
+            </ul>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded bg-white border border-slate-200 text-[11px] font-semibold text-slate-700">РНП и P&amp;L</span>
+            <span class="px-2.5 py-1 rounded bg-white border border-slate-200 text-[11px] font-semibold text-slate-700">MPStats / JVO</span>
+            <span class="px-2.5 py-1 rounded bg-white border border-slate-200 text-[11px] font-semibold text-slate-700">ДЖЕМ / XWAY / Mkeeper / EVIRMA</span>
+            <span class="px-2.5 py-1 rounded bg-white border border-slate-200 text-[11px] font-semibold text-slate-700">Битрикс24</span>
+          </div>
+        </div>
+
+        <!-- Правая колонка: SVG-график + Структура каналов + KPI -->
+        <div class="lg:col-span-6 space-y-3.5 flex flex-col justify-between">
+          <div class="card-surface rounded-xl p-4">
+            <div class="flex justify-between items-center mb-1.5">
+              <span class="text-[11px] font-bold text-slate-600 uppercase">Траектория роста выручки (млн ₽/мес.)</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 text-xs font-extrabold tabular-nums">×6,25 за 10 мес.</span>
+            </div>
+            <!-- Векторный график роста -->
+            <svg viewBox="0 0 420 135" class="w-full h-32 overflow-visible">
+              <defs>
+                <linearGradient id="growthGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1e3a8a" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0.0"/>
+                </linearGradient>
+              </defs>
+              <!-- Горизонтальные линии сетки -->
+              <line x1="35" y1="18" x2="395" y2="18" stroke="#e2e8f0" stroke-dasharray="3,3" />
+              <line x1="35" y1="62" x2="395" y2="62" stroke="#e2e8f0" stroke-dasharray="3,3" />
+              <line x1="35" y1="106" x2="395" y2="106" stroke="#cbd5e1" />
+              <!-- Подписи оси Y -->
+              <text x="28" y="22" text-anchor="end" class="fill-slate-400 text-[10px] font-semibold">100M</text>
+              <text x="28" y="66" text-anchor="end" class="fill-slate-400 text-[10px] font-semibold">50M</text>
+              <text x="28" y="109" text-anchor="end" class="fill-slate-400 text-[10px] font-semibold">0</text>
+              <!-- Заливка под графиком -->
+              <path d="M 55 92 L 220 71 L 375 18 L 375 106 L 55 106 Z" fill="url(#growthGrad)" />
+              <!-- Основная кривая -->
+              <path d="M 55 92 L 220 71 L 375 18" fill="none" stroke="#1e3a8a" stroke-width="3" stroke-linecap="round" />
+              <!-- Точка 1 -->
+              <circle cx="55" cy="92" r="5" fill="#64748b" stroke="#ffffff" stroke-width="2" />
+              <text x="55" y="82" text-anchor="middle" class="fill-slate-700 text-[11px] font-bold">16 млн ₽</text>
+              <text x="55" y="123" text-anchor="middle" class="fill-slate-500 text-[10px]">Старт (WB)</text>
+              <!-- Точка 2 -->
+              <circle cx="220" cy="71" r="5" fill="#1e3a8a" stroke="#ffffff" stroke-width="2" />
+              <text x="220" y="60" text-anchor="middle" class="fill-blue-900 text-[11px] font-bold">40 млн ₽ (Ozon)</text>
+              <text x="220" y="123" text-anchor="middle" class="fill-slate-500 text-[10px]">6 мес. (запуск с 0)</text>
+              <!-- Точка 3 -->
+              <circle cx="375" cy="18" r="6" fill="#059669" stroke="#ffffff" stroke-width="2" />
+              <text x="365" y="10" text-anchor="end" class="fill-emerald-700 text-[12px] font-extrabold">100 млн ₽/мес.</text>
+              <text x="375" y="123" text-anchor="middle" class="fill-slate-700 text-[10px] font-semibold">10 мес. (WB+Ozon)</text>
+            </svg>
+            <!-- Разбивка итоговых 100 млн по каналам -->
+            <div class="pt-2.5 mt-1 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="text-slate-500 font-medium">Структура 100 млн ₽/мес.:</span>
+              <div class="flex items-center gap-3 tabular-nums">
+                <span class="flex items-center gap-1.5 font-bold text-slate-800">
+                  <span class="w-2 h-2 rounded-full bg-slate-900"></span>WB — 60 млн (60%)
+                </span>
+                <span class="flex items-center gap-1.5 font-bold text-blue-900">
+                  <span class="w-2 h-2 rounded-full bg-blue-700"></span>Ozon — 40 млн (40%)
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-xl bg-slate-900 text-white p-4">
+              <div class="text-xl md:text-2xl font-extrabold text-emerald-400 tabular-nums">1–4 млн ₽<span class="text-xs font-normal text-slate-400">/SKU</span></div>
+              <div class="text-xs text-slate-300 mt-1">Вывод карточек-локомотивов в ТОП (прибыль до 3 млн ₽/мес.)</div>
+            </div>
+            <div class="rounded-xl bg-slate-900 text-white p-4">
+              <div class="text-xl md:text-2xl font-extrabold text-white tabular-nums">4–7% ДРР</div>
+              <div class="text-xs text-slate-300 mt-1">Удержание доли рекламы и маржи 20%+ при кратном росте</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-between items-center text-xs text-slate-500 pt-2.5 border-t border-slate-200/80">
+        <span><strong class="text-slate-900">Итог:</strong> выращивание локомотивов до 1–4 млн ₽/SKU и запуск Ozon дали рост 16 → 100 млн ₽/мес.</span>
+        <button onclick="nextSlide()" class="text-blue-900 font-bold hover:underline cursor-pointer">Кейс №2: ООО «ПРАБО» →</button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- СЛАЙД 4: КЕЙС 2 — ООО «ПРАБО»              -->
+    <!-- ========================================== -->
+    <section class="slide p-5 md:p-8 justify-between max-w-7xl mx-auto w-full" data-slide="4" data-title="Кейс 2: ООО «ПРАБО» — Перезапуск 150 тыс. → 20 млн ₽">
+      <div class="flex flex-wrap justify-between items-start gap-2">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-blue-900 text-white font-extrabold text-sm flex items-center justify-center shrink-0">ПР</div>
+          <div>
+            <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Кейс №2 • ООО «ПРАБО» • Спецодежда и текстиль • Сен 2023 – Янв 2025</div>
+            <h2 class="text-xl md:text-2xl font-extrabold text-slate-900">Антикризисный перезапуск и единое ценовое поле</h2>
+          </div>
+        </div>
+        <span class="px-3 py-1 rounded-md bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-800">Руководитель ОП и маркетинга E-com • Команда 5 чел.</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto py-2">
+        <div class="lg:col-span-6 space-y-3.5">
+          <div class="rounded-xl bg-slate-100/90 border border-slate-200 p-3.5">
+            <div class="text-[11px] font-bold text-slate-500 uppercase mb-1">Исходная ситуация (Боль бизнеса)</div>
+            <p class="text-xs md:text-sm text-slate-700 leading-snug">
+              Хаотичные продажи 150 тыс. ₽/мес. на WB и в ИМ, отсутствие стратегии и команды, жесткий демпинг и ценовая каннибализация между собственными каналами.
+            </p>
+          </div>
+
+          <div class="card-surface rounded-xl p-4 space-y-2.5">
+            <div class="text-[11px] font-bold text-blue-900 uppercase">Управленческие решения</div>
+            <ul class="text-xs md:text-sm text-slate-700 space-y-2 list-disc pl-4 leading-snug">
+              <li><strong class="text-slate-900">Перевел управление на unit-экономику:</strong> еженедельный аудит чистой маржи и оборачиваемости по каждому SKU на WB, Ozon и Я.Маркете.</li>
+              <li><strong class="text-slate-900">Внедрил алгоритм единого ценового поля:</strong> динамический прайсинг между МП и ИМ полностью ликвидировал демпинг.</li>
+              <li><strong class="text-slate-900">Оптимизировал издержки и B2B-канал:</strong> контроль стоимости фулфилмента, оспаривание штрафов, запуск MVP Личного кабинета оптовика.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-3.5 flex flex-col justify-between">
+          <div class="card-surface rounded-xl p-4 space-y-3.5">
+            <div class="flex justify-between items-center">
+              <span class="text-[11px] font-bold text-slate-600 uppercase">Архитектура единого ценового поля</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 text-xs font-extrabold tabular-nums">Рост ×133 за 5 мес.</span>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-center">
+              <div class="w-full sm:w-1/3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs font-bold text-slate-900">
+                Маркетплейсы
+                <div class="text-[11px] font-normal text-slate-500 mt-0.5">WB • Ozon • Я.Маркет</div>
+              </div>
+              <span class="text-blue-900 font-extrabold text-base">↔</span>
+              <div class="w-full sm:w-1/3 p-3 rounded-lg bg-blue-900 text-white text-xs font-bold shadow-sm">
+                Единый прайс-центр
+                <div class="text-[11px] font-normal text-blue-200 mt-0.5">Защита маржи 30%+</div>
+              </div>
+              <span class="text-blue-900 font-extrabold text-base">↔</span>
+              <div class="w-full sm:w-1/3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs font-bold text-slate-900">
+                ИМ и B2B-портал
+                <div class="text-[11px] font-normal text-slate-500 mt-0.5">ЛК оптовика (MVP)</div>
+              </div>
+            </div>
+            <div class="pt-2.5 border-t border-slate-100 flex justify-between items-center text-xs">
+              <span class="text-slate-500">Динамика ежемесячной выручки:</span>
+              <span class="font-extrabold text-emerald-700 text-sm tabular-nums">150 тыс. ₽ → 20 млн ₽/мес.</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-xl bg-slate-900 text-white p-4">
+              <div class="text-xl md:text-2xl font-extrabold text-emerald-400 tabular-nums">30%+ маржа</div>
+              <div class="text-xs text-slate-300 mt-1">Фокус на доходном ядре ассортимента (размерная сетка 1500+ SKU)</div>
+            </div>
+            <div class="rounded-xl bg-slate-900 text-white p-4">
+              <div class="text-xl md:text-2xl font-extrabold text-white tabular-nums">10–15% ДРР</div>
+              <div class="text-xs text-slate-300 mt-1">Удержание в высококонкурентной нише одежды</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-between items-center text-xs text-slate-500 pt-2.5 border-t border-slate-200/80">
+        <span><strong class="text-slate-900">Итог:</strong> переход от хаоса к единому прайсингу и unit-экономике вывел проект на 20 млн ₽/мес. за 5 месяцев.</span>
+        <button onclick="nextSlide()" class="text-blue-900 font-bold hover:underline cursor-pointer">Кейс №3: Xiaolong Group →</button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- СЛАЙД 5: КЕЙС 3 — XIAOLONG GROUP           -->
+    <!-- ========================================== -->
+    <section class="slide p-5 md:p-8 justify-between max-w-7xl mx-auto w-full" data-slide="5" data-title="Кейс 3: Xiaolong Group — Снижение ДРР 18% → 6%">
+      <div class="flex flex-wrap justify-between items-start gap-2">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-slate-800 text-white font-extrabold text-sm flex items-center justify-center shrink-0">XG</div>
+          <div>
+            <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Кейс №3 • Xiaolong Group • Товары массового спроса • Мар – Авг 2023</div>
+            <h2 class="text-xl md:text-2xl font-extrabold text-slate-900">Оптимизация рекламы (ДРР) и внешний трафик</h2>
+          </div>
+        </div>
+        <span class="px-3 py-1 rounded-md bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-800">Руководитель ОП на маркетплейсах • Команда 7 чел.</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto py-2">
+        <div class="lg:col-span-6 space-y-3.5">
+          <div class="rounded-xl bg-slate-100/90 border border-slate-200 p-3.5">
+            <div class="text-[11px] font-bold text-slate-500 uppercase mb-1">Исходная ситуация (Боль бизнеса)</div>
+            <p class="text-xs md:text-sm text-slate-700 leading-snug">
+              Раздутый ДРР 18%, замороженный капитал в неликвидах, низкая маржинальность 15% и полная зависимость от дорогих внутренних аукционов маркетплейсов.
+            </p>
+          </div>
+
+          <div class="card-surface rounded-xl p-4 space-y-2.5">
+            <div class="text-[11px] font-bold text-blue-900 uppercase">Управленческие решения</div>
+            <ul class="text-xs md:text-sm text-slate-700 space-y-2 list-disc pl-4 leading-snug">
+              <li><strong class="text-slate-900">Провел ABC-чистку матрицы:</strong> сократил неэффективный ассортимент на 50%, расчистил стоки, сбалансировал поставки FBO/FBS/DBS.</li>
+              <li><strong class="text-slate-900">Пересобрал рекламный бюджет (7–10 млн ₽/мес.):</strong> жесткий контроль целевого ДРР, внедрение стандартов Rich-контента и SEO.</li>
+              <li><strong class="text-slate-900">Подключил внешний трафик:</strong> диверсифицировал источники привлечения покупателей для буста органических позиций.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-3.5 flex flex-col justify-between">
+          <!-- Сравнительные столбцы До/После со шкалой 0–40% -->
+          <div class="card-surface rounded-xl p-4">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-[11px] font-bold text-slate-600 uppercase">Эффект пересборки: До → После</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 text-xs font-extrabold tabular-nums">ДРР в 3 раза ниже</span>
+            </div>
+            <div class="grid grid-cols-2 gap-4 pt-1">
+              <!-- ДРР -->
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200/80 relative">
+                <div class="text-xs font-bold text-slate-700 mb-2">Доля рекламы (ДРР)</div>
+                <div class="relative flex items-end gap-3 h-24 px-2 border-b border-slate-200">
+                  <!-- Сетка шкалы -->
+                  <div class="absolute inset-x-0 top-0 border-t border-dashed border-slate-200 pointer-events-none"></div>
+                  <div class="absolute inset-x-0 top-1/2 border-t border-dashed border-slate-200 pointer-events-none"></div>
+                  <div class="flex-1 flex flex-col items-center z-10">
+                    <span class="text-xs font-bold text-slate-500 mb-1 tabular-nums">18%</span>
+                    <div class="w-full bg-slate-300 rounded-t" style="height: 43px;"></div>
+                  </div>
+                  <div class="flex-1 flex flex-col items-center z-10">
+                    <span class="text-xs font-extrabold text-emerald-700 mb-1 tabular-nums">6–7%</span>
+                    <div class="w-full bg-emerald-600 rounded-t" style="height: 16px;"></div>
+                  </div>
+                </div>
+                <div class="flex gap-3 px-2 pt-1 text-[10px] text-center">
+                  <span class="flex-1 text-slate-500">До</span>
+                  <span class="flex-1 font-bold text-slate-800">После</span>
+                </div>
+              </div>
+              <!-- Маржа -->
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200/80 relative">
+                <div class="text-xs font-bold text-slate-700 mb-2">Маржинальность</div>
+                <div class="relative flex items-end gap-3 h-24 px-2 border-b border-slate-200">
+                  <!-- Сетка шкалы -->
+                  <div class="absolute inset-x-0 top-0 border-t border-dashed border-slate-200 pointer-events-none"></div>
+                  <div class="absolute inset-x-0 top-1/2 border-t border-dashed border-slate-200 pointer-events-none"></div>
+                  <div class="flex-1 flex flex-col items-center z-10">
+                    <span class="text-xs font-bold text-slate-500 mb-1 tabular-nums">15%</span>
+                    <div class="w-full bg-slate-300 rounded-t" style="height: 36px;"></div>
+                  </div>
+                  <div class="flex-1 flex flex-col items-center z-10">
+                    <span class="text-xs font-extrabold text-blue-900 mb-1 tabular-nums">35–40%</span>
+                    <div class="w-full bg-blue-900 rounded-t" style="height: 82px;"></div>
+                  </div>
+                </div>
+                <div class="flex gap-3 px-2 pt-1 text-[10px] text-center">
+                  <span class="flex-1 text-slate-500">До</span>
+                  <span class="flex-1 font-bold text-slate-800">После</span>
+                </div>
+              </div>
+            </div>
+            <!-- Шкала делений и легенда -->
+            <div class="mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap justify-between items-center text-[10px] text-slate-400 tabular-nums">
+              <span>Шкала: 0% — 10% — 20% — 30% — 40%</span>
+              <span class="font-medium text-slate-500">серый — до • цветной — после</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-xl bg-slate-900 text-white p-4">
+              <div class="text-xl md:text-2xl font-extrabold text-emerald-400 tabular-nums">60 млн ₽<span class="text-xs font-normal text-slate-400">/мес.</span></div>
+              <div class="text-xs text-slate-300 mt-1">Оборот на трех площадках (WB, Ozon, Я.Маркет)</div>
+            </div>
+            <div class="rounded-xl bg-slate-900 text-white p-4">
+              <div class="text-xl md:text-2xl font-extrabold text-white tabular-nums">-50% матрицы</div>
+              <div class="text-xs text-slate-300 mt-1">Расчистка неликвидов и высвобождение оборотных средств</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-between items-center text-xs text-slate-500 pt-2.5 border-t border-slate-200/80">
+        <span><strong class="text-slate-900">Итог:</strong> чистка стоков и внешний трафик снизили ДРР с 18% до 6% и удвоили маржу.</span>
+        <button onclick="nextSlide()" class="text-blue-900 font-bold hover:underline cursor-pointer">AI, Python и BI-разработка →</button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- СЛАЙД 6: AI, PYTHON И КАСТОМНЫЕ BI-СЕРВИСЫ -->
+    <!-- ========================================== -->
+    <section class="slide p-5 md:p-8 justify-between max-w-7xl mx-auto w-full" data-slide="6" data-title="Компетенция: AI, Python и разработка кастомных BI-сервисов">
+      <div class="flex flex-wrap justify-between items-start gap-2">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-blue-900 text-white font-extrabold text-sm flex items-center justify-center shrink-0">AI</div>
+          <div>
+            <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Сквозная компетенция • «Мир посуды» и Xiaolong • 2023–2026</div>
+            <h2 class="text-xl md:text-2xl font-extrabold text-slate-900">AI-трансформация, Python и разработка кастомных BI-сервисов</h2>
+          </div>
+        </div>
+        <span class="px-3 py-1 rounded-md bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-800">VS Code + AI • Контент-конвейер и финмодели</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto py-2">
+        <!-- Левая колонка: Решения по двум векторам (Контент + Аналитика/BI) -->
+        <div class="lg:col-span-6 space-y-3">
+          <div class="rounded-xl bg-slate-100/90 border border-slate-200 p-3">
+            <div class="text-[11px] font-bold text-slate-500 uppercase mb-0.5">Бизнес-задача</div>
+            <p class="text-xs md:text-sm text-slate-700 leading-snug">
+              Снизить себестоимость контент-продакшна, ускорить вывод новинок (TTM) и заменить громоздкие таблицы кастомными BI- и P&amp;L-инструментами без дорогой внешней разработки.
+            </p>
+          </div>
+
+          <div class="card-surface rounded-xl p-3.5 space-y-2">
+            <div class="text-[11px] font-bold text-blue-900 uppercase">1. In-house разработка BI- и P&amp;L-приложений (VS Code + AI)</div>
+            <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4 leading-snug">
+              <li><strong class="text-slate-900">Модель управленческого P&amp;L (ОСНО, НДС 22%, ГТД):</strong> расчет Маржи 1/2, ROS, кассового контура НДС и сквозной воронки от показа до цены выкупа (CPS).</li>
+              <li><strong class="text-slate-900">Дашборд РОПа (ВБ &amp; Ozon • Недельный цикл):</strong> ритм спринтов ПН (План) → ПТ (Итоги), учет выручки, чистой прибыли и ФОТ, перенос срочных задач, архив месяца и генерация отчета в чат.</li>
+            </ul>
+          </div>
+
+          <div class="card-surface rounded-xl p-3.5 space-y-2">
+            <div class="text-[11px] font-bold text-blue-900 uppercase">2. AI-конвейер контента и Python (Google Colab)</div>
+            <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4 leading-snug">
+              <li><strong class="text-slate-900">Нейросети в продакшне и CRO:</strong> ChatGPT, Midjourney, DeepSeek, Perplexity, Qwen, Gigachat, Nano Banana — генерация визуала, SEO и A/B-тесты обложек через реестр.</li>
+              <li><strong class="text-slate-900">Скрипты на Python:</strong> автоматизация сбора и кластеризации семантики, парсинг конкурентов и аналитические расчеты.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Витрина разработанных приложений + Метрики -->
+        <div class="lg:col-span-6 space-y-3 flex flex-col justify-between">
+          <div class="card-surface rounded-xl p-4 space-y-2.5">
+            <div class="flex justify-between items-center">
+              <span class="text-[11px] font-bold text-slate-600 uppercase">Портфель собственных веб-приложений (VS Code)</span>
+              <span class="text-[10px] font-semibold text-emerald-700">Live MVP</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <!-- Карточка приложения 1: Управленческий P&L -->
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-2.5">
+                <div>
+                  <div class="flex items-center justify-between gap-1 mb-1">
+                    <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-blue-100 text-blue-900">FinTech / P&amp;L</span>
+                    <span class="text-[10px] text-slate-400 font-semibold">ОСНО • 2026</span>
+                  </div>
+                  <div class="text-xs font-bold text-slate-900">Управленческий P&amp;L • WB</div>
+                  <p class="text-[11px] text-slate-600 mt-1 leading-snug">
+                    Расчет без НДС, учет «белого» ГТД-импорта, Маржа 1/2, ROS и воронка до цены выкупа (CPS).
+                  </p>
+                </div>
+                <a href="https://evboev-tech.github.io/P-L-MVP/" target="_blank" rel="noopener noreferrer" onclick="return handleAppLink(event, 'Управленческий P&L • Wildberries')" class="inline-flex items-center justify-between px-2.5 py-1.5 rounded bg-blue-900 hover:bg-blue-800 border border-blue-900 text-[11px] font-bold text-white transition shadow-sm">
+                  <span>Открыть демо P&amp;L</span>
+                  <span>↗</span>
+                </a>
+              </div>
+
+              <!-- Карточка приложения 2: Дашборд РОПа (Недельный цикл) -->
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-2.5">
+                <div>
+                  <div class="flex items-center justify-between gap-1 mb-1">
+                    <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-slate-200 text-slate-800">BI / Спринты</span>
+                    <span class="text-[10px] text-slate-400 font-semibold">WB + Ozon</span>
+                  </div>
+                  <div class="text-xs font-bold text-slate-900">Дашборд РОПа: ВБ &amp; Ozon</div>
+                  <p class="text-[11px] text-slate-600 mt-1 leading-snug">
+                    Недельные спринты (ПН: План / ПТ: Итоги), трекинг прибыли и ЗП, перенос срочных задач и отчет в чат.
+                  </p>
+                </div>
+                <a href="https://evboev-tech.github.io/DB-ROP/" target="_blank" rel="noopener noreferrer" onclick="return handleAppLink(event, 'Дашборд РОПа: ВБ & Ozon (Недельный цикл)')" class="inline-flex items-center justify-between px-2.5 py-1.5 rounded bg-blue-900 hover:bg-blue-800 border border-blue-900 text-[11px] font-bold text-white transition shadow-sm">
+                  <span>Открыть демо РОП</span>
+                  <span>↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-xl bg-slate-900 text-white p-3.5">
+              <div class="text-xl md:text-2xl font-extrabold text-emerald-400 tabular-nums">-40% затрат</div>
+              <div class="text-xs text-slate-300 mt-1">Снижение расходов на контент и нулевой бюджет на внешнюю BI-разработку</div>
+            </div>
+            <div class="rounded-xl bg-slate-900 text-white p-3.5">
+              <div class="text-xl md:text-2xl font-extrabold text-white tabular-nums">×2 быстрее</div>
+              <div class="text-xs text-slate-300 mt-1">Ускорение Time-to-Market и вывод новинок в локомотивы</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-between items-center text-xs text-slate-500 pt-2 border-t border-slate-200/80">
+        <span><strong class="text-slate-900">Итог:</strong> объединение AI-контента, Python и кастомных BI-приложений ускоряет принятие решений и масштабирование.</span>
+        <button onclick="nextSlide()" class="text-blue-900 font-bold hover:underline cursor-pointer">Кейс №4: ООО «Стандарт» →</button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- СЛАЙД 7: КЕЙС 4 — ООО «СТАНДАРТ»           -->
+    <!-- ========================================== -->
+    <section class="slide p-5 md:p-8 justify-between max-w-7xl mx-auto w-full" data-slide="7" data-title="Кейс 4: ООО «Стандарт» — Запуск с нуля и 1С + CRM">
+      <div class="flex flex-wrap justify-between items-start gap-2">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-slate-700 text-white font-extrabold text-sm flex items-center justify-center shrink-0">СТ</div>
+          <div>
+            <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Кейс №4 • ООО «Стандарт» • Автокомпоненты • Дек 2021 – Фев 2023</div>
+            <h2 class="text-xl md:text-2xl font-extrabold text-slate-900">Запуск сложной категории с нуля и интеграция 1С + CRM</h2>
+          </div>
+        </div>
+        <span class="px-3 py-1 rounded-md bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-800">Руководитель ОП в E-com / Маркетинга</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto py-2">
+        <div class="lg:col-span-6 space-y-3.5">
+          <div class="rounded-xl bg-slate-100/90 border border-slate-200 p-3.5">
+            <div class="text-[11px] font-bold text-slate-500 uppercase mb-1">Исходная ситуация (Боль бизнеса)</div>
+            <p class="text-xs md:text-sm text-slate-700 leading-snug">
+              Отсутствие продаж дистрибьютора автокомпонентов на маркетплейсах, разрозненность 1С и CRM, отсутствие сквозной аналитики окупаемости рекламы.
+            </p>
+          </div>
+
+          <div class="card-surface rounded-xl p-4 space-y-2.5">
+            <div class="text-[11px] font-bold text-blue-900 uppercase">Управленческие решения</div>
+            <ul class="text-xs md:text-sm text-slate-700 space-y-2 list-disc pl-4 leading-snug">
+              <li><strong class="text-slate-900">Реализовал Go-to-market с нуля:</strong> сформировал матрицу в нише автотоваров (350+ SKU) и запустил продажи на Ozon, Я.Маркете и WB.</li>
+              <li><strong class="text-slate-900">Интегрировал 1С + Bitrix24 + маркетплейсы:</strong> автоматизировал синхронизацию остатков, цен и обработку заказов без ручных ошибок.</li>
+              <li><strong class="text-slate-900">Внедрил сквозную аналитику:</strong> дашборды на базе Roistat и MPSTATS для контроля маржи и ROI рекламных вложений.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-3.5 flex flex-col justify-between">
+          <div class="card-surface rounded-xl p-4 space-y-3">
+            <div class="text-[11px] font-bold text-slate-600 uppercase text-center">IT-архитектура синхронизации учета и продаж</div>
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-center">
+              <div class="w-full sm:w-1/3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs font-bold text-slate-900">
+                1С Учет
+                <div class="text-[11px] font-normal text-slate-500 mt-0.5">Остатки и себестоимость</div>
+              </div>
+              <span class="text-blue-900 font-extrabold text-base">↔</span>
+              <div class="w-full sm:w-1/3 p-3 rounded-lg bg-blue-900 text-white text-xs font-bold shadow-sm">
+                Bitrix24 + Roistat
+                <div class="text-[11px] font-normal text-blue-200 mt-0.5">Заказы и дашборды</div>
+              </div>
+              <span class="text-blue-900 font-extrabold text-base">↔</span>
+              <div class="w-full sm:w-1/3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs font-bold text-slate-900">
+                Ozon / WB / ЯМ
+                <div class="text-[11px] font-normal text-slate-500 mt-0.5">350+ SKU автотоваров</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-xl bg-slate-900 text-white p-4">
+              <div class="text-xl md:text-2xl font-extrabold text-emerald-400 tabular-nums">20 млн ₽<span class="text-xs font-normal text-slate-400">/мес.</span></div>
+              <div class="text-xs text-slate-300 mt-1">Выход на оборот на 3 площадках за 4 месяца со старта «с нуля»</div>
+            </div>
+            <div class="rounded-xl bg-slate-900 text-white p-4">
+              <div class="text-xl md:text-2xl font-extrabold text-white tabular-nums">90% плана</div>
+              <div class="text-xs text-slate-300 mt-1">Выполнение плана по марже за счет дашбордов Roistat</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-between items-center text-xs text-slate-500 pt-2.5 border-t border-slate-200/80">
+        <span><strong class="text-slate-900">Итог:</strong> IT-интеграция 1С + CRM + МП позволила масштабировать технически сложный ассортимент за 4 месяца.</span>
+        <button onclick="nextSlide()" class="text-blue-900 font-bold hover:underline cursor-pointer">Кейс №5: «Алёнка» и «Охотоморье» →</button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- СЛАЙД 8: КЕЙС 5 — АЛЁНКА И ОХОТОМОРЬЕ     -->
+    <!-- ========================================== -->
+    <section class="slide p-5 md:p-8 justify-between max-w-7xl mx-auto w-full" data-slide="8" data-title="Кейс 5: «Алёнка» и ГК «Охотоморье» — Омниканальность">
+      <div class="flex flex-wrap justify-between items-start gap-2">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-slate-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">АО</div>
+          <div>
+            <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Кейс №5 • Сеть «Алёнка» и ГК «Охотоморье» • Ритейл &amp; FMCG • 2015–2021</div>
+            <h2 class="text-xl md:text-2xl font-extrabold text-slate-900">Омниканальность: синергия розницы, E-com и B2B-порталов</h2>
+          </div>
+        </div>
+        <span class="px-3 py-1 rounded-md bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-800">Директор по продажам E-com и ритейл-маркетингу</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto py-2">
+        <div class="lg:col-span-6 space-y-3.5">
+          <div class="rounded-xl bg-slate-100/90 border border-slate-200 p-3.5">
+            <div class="text-[11px] font-bold text-slate-500 uppercase mb-1">Исходная ситуация (Боль бизнеса)</div>
+            <p class="text-xs md:text-sm text-slate-700 leading-snug">
+              Спад трафика в рознице в период COVID-19 («Алёнка»), отсутствие продаж на МП, разрозненные базы сайта и офлайна; вывод скоропортящегося FMCG в онлайн («Охотоморье»).
+            </p>
+          </div>
+
+          <div class="card-surface rounded-xl p-4 space-y-2.5">
+            <div class="text-[11px] font-bold text-blue-900 uppercase">Управленческие решения</div>
+            <ul class="text-xs md:text-sm text-slate-700 space-y-2 list-disc pl-4 leading-snug">
+              <li><strong class="text-slate-900">Запустил омниканальную модель (SOSTAC):</strong> выход на Ozon и Я.Маркет с нуля, открытие пунктов выдачи (ПВЗ) внутри розничных магазинов.</li>
+              <li><strong class="text-slate-900">Объединил CRM-экосистему:</strong> сквозная база клиентов ритейла и ИМ, интеграция Manzana и Mindbox (маркетинг 360°).</li>
+              <li><strong class="text-slate-900">Масштабировал FMCG в B2C и B2B:</strong> вывод морепродуктов на МП и отраслевые площадки (Агро 24, Fishnet), связка AmoCRM + 1С.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-3.5 flex flex-col justify-between">
+          <div class="card-surface rounded-xl p-4 space-y-2.5">
+            <div class="text-[11px] font-bold text-slate-600 uppercase">Ключевые показатели омниканальной модели</div>
+            <div class="space-y-2 text-xs">
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex justify-between items-center">
+                <span class="font-semibold text-slate-800">Федеральная сеть «Алёнка» (Ozon + ЯМ)</span>
+                <span class="font-extrabold text-emerald-700 tabular-nums">10 млн ₽/мес. (ДРР 10%)</span>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex justify-between items-center">
+                <span class="font-semibold text-slate-800">ГК «Охотоморье» / «Экоморье» (МП + B2B)</span>
+                <span class="font-extrabold text-blue-900 tabular-nums">5 млн ₽/мес. стабильно</span>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex justify-between items-center">
+                <span class="font-semibold text-slate-800">Бэкграунд в федеральном ритейле (2006–2015)</span>
+                <span class="font-bold text-slate-600">Вещь! • Дочки &amp; Сыночки • ЦифрОград</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-xl bg-slate-900 text-white p-4">
+              <div class="text-xl md:text-2xl font-extrabold text-emerald-400 tabular-nums">65% чеков</div>
+              <div class="text-xs text-slate-300 mt-1">Доля покупок по картам лояльности после связки Manzana + Mindbox</div>
+            </div>
+            <div class="rounded-xl bg-slate-900 text-white p-4">
+              <div class="text-xl md:text-2xl font-extrabold text-white">360° синергия</div>
+              <div class="text-xs text-slate-300 mt-1">Перелив трафика между розничными ПВЗ, сайтом и маркетплейсами</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-between items-center text-xs text-slate-500 pt-2.5 border-t border-slate-200/80">
+        <span><strong class="text-slate-900">Итог:</strong> объединение офлайн-розницы и E-commerce усиливает оба канала и повышает LTV клиента.</span>
+        <button onclick="nextSlide()" class="text-blue-900 font-bold hover:underline cursor-pointer">Команда и система KPI →</button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- СЛАЙД 9: КОМАНДА И СИСТЕМА KPI             -->
+    <!-- ========================================== -->
+    <section class="slide p-5 md:p-8 justify-between max-w-7xl mx-auto w-full" data-slide="9" data-title="Менеджмент: Построение команды и система KPI">
+      <div class="flex flex-wrap justify-between items-start gap-2">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-slate-900 text-white font-extrabold text-sm flex items-center justify-center shrink-0">KPI</div>
+          <div>
+            <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Сквозной блок • Управление персоналом и процессами</div>
+            <h2 class="text-xl md:text-2xl font-extrabold text-slate-900">Построение команды и система KPI</h2>
+          </div>
+        </div>
+        <span class="px-3 py-1 rounded-md bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-800">Опыт руководства отделами до 9 человек</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto py-2">
+        <div class="lg:col-span-6 space-y-3.5">
+          <div class="rounded-xl bg-slate-100/90 border border-slate-200 p-3.5">
+            <div class="text-[11px] font-bold text-slate-500 uppercase mb-1">Типовая проблема при входе в проект</div>
+            <p class="text-xs md:text-sm text-slate-700 leading-snug">
+              Размытые зоны ответственности, отсутствие регламентов и мотивация менеджеров только от валовой выручки без учета маржи, ДРР и оборачиваемости.
+            </p>
+          </div>
+
+          <div class="card-surface rounded-xl p-4 space-y-2.5">
+            <div class="text-[11px] font-bold text-blue-900 uppercase">Управленческая система</div>
+            <ul class="text-xs md:text-sm text-slate-700 space-y-2 list-disc pl-4 leading-snug">
+              <li><strong class="text-slate-900">Формирую оргструктуру под масштаб:</strong> найм, адаптация и наставничество (менеджеры МП, маркетологи, дизайнеры, фотографы, копирайтеры).</li>
+              <li><strong class="text-slate-900">Внедряю сбалансированные KPI:</strong> привязка бонусов к выполнению плана по выручке, марже, ДРР, ROI и скорости запуска новинок.</li>
+              <li><strong class="text-slate-900">Управляю через weekly-спринты:</strong> таск-трекинг в Битрикс24 / Мегаплан, регулярные треки отчетов и гипотез роста.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-3.5 flex flex-col justify-between">
+          <div class="card-surface rounded-xl p-4 space-y-2.5">
+            <div class="text-[11px] font-bold text-slate-600 uppercase">Целевая структура отдела E-commerce</div>
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                <div class="font-bold text-blue-900">Коммерческий блок</div>
+                <div class="text-slate-600 mt-1 leading-snug">Менеджеры МП (WB, Ozon, ЯМ)<br><span class="text-slate-900 font-semibold">KPI:</span> выручка, маржа, оборачиваемость</div>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                <div class="font-bold text-blue-900">Трафик и аналитика</div>
+                <div class="text-slate-600 mt-1 leading-snug">Трейд-маркетологи, аналитики<br><span class="text-slate-900 font-semibold">KPI:</span> ДРР, ROI, конверсия воронки</div>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 col-span-2">
+                <div class="font-bold text-blue-900">Контент-продакшн и бренд</div>
+                <div class="text-slate-600 mt-1 leading-snug">Рук. контента, дизайнеры, фотограф, копирайтер/SMM • <span class="text-slate-900 font-semibold">KPI:</span> SLA вывода новинок, CTR карточек</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-xl bg-slate-900 text-white p-4">
+              <div class="text-xl md:text-2xl font-extrabold text-emerald-400 tabular-nums">5–9 человек</div>
+              <div class="text-xs text-slate-300 mt-1">Опыт сборки и развития кросс-функциональных отделов с нуля</div>
+            </div>
+            <div class="rounded-xl bg-slate-900 text-white p-4">
+              <div class="text-xl md:text-2xl font-extrabold text-white">Ритм спринтов</div>
+              <div class="text-xs text-slate-300 mt-1">Прозрачная отчетность в Битрикс24 / Мегаплан без раздувания ФОТ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-between items-center text-xs text-slate-500 pt-2.5 border-t border-slate-200/80">
+        <span><strong class="text-slate-900">Итог:</strong> прозрачные KPI и регулярный трекинг гипотез обеспечивают предсказуемый рост прибыли.</span>
+        <button onclick="nextSlide()" class="text-blue-900 font-bold hover:underline cursor-pointer">Дорожная карта первых 90 дней →</button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- СЛАЙД 10: ДОРОЖНАЯ КАРТА ПЕРВЫХ 90 ДНЕЙ    -->
+    <!-- ========================================== -->
+    <section class="slide p-5 md:p-8 justify-between max-w-7xl mx-auto w-full" data-slide="10" data-title="Стратегия старта: Дорожная карта первых 90 дней">
+      <div>
+        <div class="text-[11px] font-bold text-blue-900 uppercase tracking-wider">Стратегия интеграции в бизнес</div>
+        <h2 class="text-xl md:text-2xl font-extrabold text-slate-900 mt-0.5">Дорожная карта первых 90 дней</h2>
+        <p class="text-xs text-slate-500 mt-0.5">Пошаговый алгоритм погружения, остановки потерь бюджета и выхода на плановый рост</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-auto py-3">
+        <div class="card-surface rounded-xl p-4 border-t-4 border-t-slate-900 flex flex-col justify-between space-y-3">
+          <div>
+            <div class="inline-block px-2 py-0.5 rounded bg-slate-100 text-slate-900 text-[11px] font-extrabold uppercase mb-2 tabular-nums">Месяц 1 (0–30 дней)</div>
+            <h3 class="text-base font-bold text-slate-900">Аудит и быстрый контроль</h3>
+            <ul class="text-xs text-slate-600 space-y-2 list-disc pl-4 mt-2.5 leading-snug">
+              <li>Аудит P&amp;L, unit-экономики каждого SKU и рекламных кабинетов.</li>
+              <li>Внедрение таблицы ежедневного контроля РНП («Рука на пульсе»).</li>
+              <li>ABC/XYZ-анализ матрицы: выделение локомотивов и неликвидов.</li>
+              <li>Диагностика команды и настройка таск-трекинга.</li>
+            </ul>
+          </div>
+          <div class="pt-2.5 border-t border-slate-100 text-xs font-bold text-slate-900">
+            Итог: прозрачная картина прибыли и остановка слива бюджета.
+          </div>
+        </div>
+
+        <div class="card-surface rounded-xl p-4 border-t-4 border-t-blue-900 flex flex-col justify-between space-y-3">
+          <div>
+            <div class="inline-block px-2 py-0.5 rounded bg-blue-50 text-blue-900 text-[11px] font-extrabold uppercase mb-2 tabular-nums">Месяц 2 (30–60 дней)</div>
+            <h3 class="text-base font-bold text-slate-900">Оптимизация ДРР и воронок</h3>
+            <ul class="text-xs text-slate-600 space-y-2 list-disc pl-4 mt-2.5 leading-snug">
+              <li>Настройка ценовых коридоров и баланса цен (контроль СПП).</li>
+              <li>Пересборка рекламных кампаний и подключение биддеров (XWAY, Mkeeper).</li>
+              <li>Внедрение AI-инструментов в SEO и производство инфографики.</li>
+              <li>Перевод отдела на матрицу KPI (выручка, маржа, ДРР, сток).</li>
+            </ul>
+          </div>
+          <div class="pt-2.5 border-t border-slate-100 text-xs font-bold text-blue-900">
+            Итог: снижение ДРР до целевого коридора и рост конверсии.
+          </div>
+        </div>
+
+        <div class="card-surface rounded-xl p-4 border-t-4 border-t-emerald-600 flex flex-col justify-between space-y-3">
+          <div>
+            <div class="inline-block px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 text-[11px] font-extrabold uppercase mb-2 tabular-nums">Месяц 3 (60–90 дней)</div>
+            <h3 class="text-base font-bold text-slate-900">Масштабирование и конвейер</h3>
+            <ul class="text-xs text-slate-600 space-y-2 list-disc pl-4 mt-2.5 leading-snug">
+              <li>Вывод карточек-локомотивов на целевой оборот (1–4 млн ₽/SKU) и запуск новинок.</li>
+              <li>Подключение внешнего трафика для буста органических позиций.</li>
+              <li>Автоматизация отчетности и интеграция учетных систем (1С + CRM).</li>
+              <li>Выход на плановые показатели оборота и чистой маржи.</li>
+            </ul>
+          </div>
+          <div class="pt-2.5 border-t border-slate-100 text-xs font-bold text-emerald-800">
+            Итог: системный, прогнозируемый рост выручки и прибыли.
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-between items-center text-xs text-slate-500 pt-2.5 border-t border-slate-200/80">
+        <span><strong class="text-slate-900">Гибкость:</strong> приоритеты первых 30 дней адаптируются под текущие задачи собственника.</span>
+        <button onclick="nextSlide()" class="text-blue-900 font-bold hover:underline cursor-pointer">Рекомендации и контакты →</button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- СЛАЙД 11: РЕКОМЕНДАЦИИ И КОНТАКТЫ          -->
+    <!-- ========================================== -->
+    <section class="slide p-5 md:p-8 justify-between max-w-7xl mx-auto w-full" data-slide="11" data-title="Рекомендации первых лиц и контакты">
+      <div>
+        <div class="text-[11px] font-bold text-blue-900 uppercase tracking-wider">Подтверждение результатов</div>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-0.5">Рекомендации первых лиц и контакты</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto py-3">
+        <!-- Список рекомендателей -->
+        <div class="lg:col-span-7 space-y-2.5">
+          <div class="text-[11px] font-bold text-slate-500 uppercase">Рекомендации собственников и генеральных директоров</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="card-surface rounded-xl p-3.5 flex items-start gap-3">
+              <span class="w-8 h-8 rounded-md bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">МП</span>
+              <div>
+                <div class="text-sm font-bold text-slate-900">Шамбер Владислав Викторович</div>
+                <div class="text-xs text-slate-600 mt-0.5">Собственник • «Мир посуды»</div>
+              </div>
+            </div>
+            <div class="card-surface rounded-xl p-3.5 flex items-start gap-3">
+              <span class="w-8 h-8 rounded-md bg-blue-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">ПР</span>
+              <div>
+                <div class="text-sm font-bold text-slate-900">Геут Антон Валериевич</div>
+                <div class="text-xs text-slate-600 mt-0.5">Генеральный директор • ООО «Прабо»</div>
+              </div>
+            </div>
+            <div class="card-surface rounded-xl p-3.5 flex items-start gap-3">
+              <span class="w-8 h-8 rounded-md bg-slate-700 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">СТ</span>
+              <div>
+                <div class="text-sm font-bold text-slate-900">Альбов Денис Андреевич</div>
+                <div class="text-xs text-slate-600 mt-0.5">Генеральный директор • ООО «Стандарт»</div>
+              </div>
+            </div>
+            <div class="card-surface rounded-xl p-3.5 flex items-start gap-3">
+              <span class="w-8 h-8 rounded-md bg-slate-800 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">ЦГ</span>
+              <div>
+                <div class="text-sm font-bold text-slate-900">Клименко Татьяна Анатольевна</div>
+                <div class="text-xs text-slate-600 mt-0.5">Коммерческий директор • Цифроград / LEGO</div>
+              </div>
+            </div>
+            <div class="card-surface rounded-xl p-3.5 flex items-start gap-3 sm:col-span-2">
+              <span class="w-8 h-8 rounded-md bg-slate-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">ВБ</span>
+              <div>
+                <div class="text-sm font-bold text-slate-900">Мерный Николай Владимирович</div>
+                <div class="text-xs text-slate-600 mt-0.5">Генеральный директор • ООО «ВАНБИЛЛИОН»</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Карточка контактов -->
+        <div class="lg:col-span-5 rounded-2xl bg-slate-900 text-white p-6 flex flex-col justify-between space-y-4 shadow-md border border-slate-800">
+          <div>
+            <div class="text-[11px] text-blue-400 font-bold uppercase tracking-wider">Открыт к предложениям</div>
+            <div class="text-2xl font-extrabold text-white mt-1">Боев Евгений Иванович</div>
+            <div class="text-xs text-slate-300 mt-1 leading-relaxed">Москва • Полная / частичная / проектная занятость • Офис, гибрид, удалённо</div>
+          </div>
+
+          <div class="space-y-3 text-sm border-t border-slate-800 pt-3.5">
+            <div>
+              <div class="text-[11px] text-slate-400">Телефон / WhatsApp / Telegram</div>
+              <a href="tel:+79163907925" class="font-bold text-white hover:text-blue-300 text-base tabular-nums transition block mt-0.5">+7 916 390-79-25</a>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-400">Email (предпочтительный канал)</div>
+              <a href="mailto:boev.evg@gmail.com" class="font-bold text-blue-300 hover:text-blue-200 text-base transition block mt-0.5">boev.evg@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="space-y-2 no-print">
+            <button onclick="copyContacts()" class="w-full py-2.5 px-4 rounded-xl bg-blue-900 hover:bg-blue-800 border border-blue-700 text-white font-bold text-xs uppercase tracking-wider transition cursor-pointer">
+              Скопировать контакты
+            </button>
+            <div id="copyToast" class="hidden text-center text-xs text-emerald-400 font-medium">
+              Контакты скопированы в буфер обмена
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center text-xs text-slate-500 pt-2.5 border-t border-slate-200/80">
+        <span>Спасибо за внимание! Буду рад обсудить задачи развития вашего E-commerce.</span>
+        <span class="tabular-nums">11 / 11</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ДЕМО-ПРИЛОЖЕНИЙ (пока не вставлены внешние ссылки) -->
+  <div id="demoModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-[1px] z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-5 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-900">Интерактивный прототип</span>
+        <button onclick="closeDemoModal()" class="text-slate-400 hover:text-slate-700 cursor-pointer">✕</button>
+      </div>
+      <h3 id="demoModalTitle" class="text-base font-extrabold text-slate-900">Название приложения</h3>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Слот подготовлен для прямой ссылки на веб-приложение (GitHub Pages / Vercel). Чтобы активировать переход, замените атрибут <code class="bg-slate-100 px-1 py-0.5 rounded text-slate-800">href="#"</code> на реальный URL в коде Слайда 6.
+      </p>
+      <div class="pt-1 flex justify-end">
+        <button onclick="closeDemoModal()" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-bold cursor-pointer hover:bg-slate-800">Понятно</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentSlide = 1;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+
+    const slideCounter = document.getElementById('slideCounter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const progressBar = document.getElementById('progressBar');
+    const navDrawer = document.getElementById('navDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const drawerList = document.getElementById('drawerList');
+
+    // Обработка клика по слоту ссылки на приложение на Слайде 6
+    function handleAppLink(event, appTitle) {
+      const href = event.currentTarget.getAttribute('href');
+      if (!href || href === '#') {
+        event.preventDefault();
+        document.getElementById('demoModalTitle').textContent = appTitle;
+        document.getElementById('demoModal').classList.remove('hidden');
+        return false;
+      }
+      return true;
+    }
+
+    function closeDemoModal() {
+      document.getElementById('demoModal').classList.add('hidden');
+    }
+
+    // Генерация пунктов оглавления в выдвижной панели
+    function buildDrawer() {
+      drawerList.innerHTML = '';
+      slides.forEach((slide, idx) => {
+        const num = idx + 1;
+        const title = slide.getAttribute('data-title') || `Слайд ${num}`;
+        const btn = document.createElement('button');
+        btn.className = 'drawer-item w-full text-left px-3 py-2.5 rounded-lg flex items-start gap-2.5 transition cursor-pointer hover:bg-slate-100';
+        btn.setAttribute('data-target', num);
+        btn.innerHTML = `
+          <span class="font-bold text-slate-400 tabular-nums mt-0.5">${String(num).padStart(2, '0')}</span>
+          <span class="font-medium text-slate-700 leading-snug">${title}</span>
+        `;
+        btn.onclick = () => {
+          goToSlide(num);
+          toggleDrawer();
+        };
+        drawerList.appendChild(btn);
+      });
+    }
+
+    function toggleDrawer() {
+      const isClosed = navDrawer.classList.contains('-translate-x-full');
+      if (isClosed) {
+        navDrawer.classList.remove('-translate-x-full');
+        drawerBackdrop.classList.remove('hidden');
+      } else {
+        navDrawer.classList.add('-translate-x-full');
+        drawerBackdrop.classList.add('hidden');
+      }
+    }
+
+    function updateUI(updateHash = true) {
+      slides.forEach((slide, index) => {
+        if (index + 1 === currentSlide) {
+          slide.classList.add('active');
+          slide.scrollTop = 0;
+        } else {
+          slide.classList.remove('active');
+        }
+      });
+
+      // Подсветка активного пункта в оглавлении
+      document.querySelectorAll('.drawer-item').forEach((item) => {
+        const target = Number(item.getAttribute('data-target'));
+        if (target === currentSlide) {
+          item.classList.add('bg-blue-50', 'text-blue-900');
+          item.querySelector('span:first-child').classList.replace('text-slate-400', 'text-blue-900');
+          item.querySelector('span:last-child').classList.add('font-bold', 'text-blue-900');
+        } else {
+          item.classList.remove('bg-blue-50', 'text-blue-900');
+          item.querySelector('span:first-child').classList.replace('text-blue-900', 'text-slate-400');
+          item.querySelector('span:last-child').classList.remove('font-bold', 'text-blue-900');
+        }
+      });
+
+      slideCounter.textContent = `${String(currentSlide).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`;
+      prevBtn.disabled = currentSlide === 1;
+      nextBtn.disabled = currentSlide === totalSlides;
+
+      const progress = (currentSlide / totalSlides) * 100;
+      progressBar.style.width = `${progress}%`;
+
+      if (updateHash && history.replaceState) {
+        history.replaceState(null, null, `#slide-${currentSlide}`);
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        updateUI();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        updateUI();
+      }
+    }
+
+    function goToSlide(slideNumber) {
+      if (slideNumber >= 1 && slideNumber <= totalSlides) {
+        currentSlide = slideNumber;
+        updateUI();
+      }
+    }
+
+    // Клавиатурная навигация
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+      if (e.key === 'Escape') {
+        if (!navDrawer.classList.contains('-translate-x-full')) toggleDrawer();
+        if (!document.getElementById('demoModal').classList.contains('hidden')) closeDemoModal();
+      }
+    });
+
+    // Умный свайп (не срабатывает при вертикальном скролле)
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      const diffX = e.changedTouches[0].screenX - touchStartX;
+      const diffY = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(diffX) > 60 && Math.abs(diffX) > Math.abs(diffY) * 1.8) {
+        if (diffX < 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // Полноэкранный режим
+    function toggleFullScreen() {
+      const doc = window.document;
+      const docEl = doc.documentElement;
+      const requestFullScreen = docEl.requestFullscreen || docEl.mozRequestFullScreen || docEl.webkitRequestFullScreen || docEl.msRequestFullscreen;
+      const cancelFullScreen = doc.exitFullscreen || doc.mozCancelFullScreen || doc.webkitExitFullscreen || doc.msExitFullscreen;
+
+      if (!doc.fullscreenElement && !doc.mozFullScreenElement && !doc.webkitFullscreenElement && !doc.msFullscreenElement) {
+        if (requestFullScreen) requestFullScreen.call(docEl);
+      } else {
+        if (cancelFullScreen) cancelFullScreen.call(doc);
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      const fsText = document.getElementById('fullscreenText');
+      fsText.textContent = document.fullscreenElement ? 'Выйти' : 'Экран';
+    });
+
+    // Современное копирование контактов с fallback
+    function copyContacts() {
+      const textToCopy = 'Боев Евгений Иванович | Тел: +7 916 390-79-25 | Email: boev.evg@gmail.com';
+      const showToast = () => {
+        const toast = document.getElementById('copyToast');
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2500);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(textToCopy).then(showToast).catch(() => fallbackCopy(textToCopy, showToast));
+      } else {
+        fallbackCopy(textToCopy, showToast);
+      }
+    }
+
+    function fallbackCopy(text, callback) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      callback();
+    }
+
+    // Поддержка перехода по прямой ссылке (#slide-4)
+    function initFromHash() {
+      const hash = window.location.hash;
+      if (hash && hash.startsWith('#slide-')) {
+        const num = parseInt(hash.replace('#slide-', ''), 10);
+        if (num >= 1 && num <= totalSlides) {
+          currentSlide = num;
+        }
+      }
+    }
+
+    buildDrawer();
+    initFromHash();
+    updateUI(false);
+  </script>
+</body>
+</html>
